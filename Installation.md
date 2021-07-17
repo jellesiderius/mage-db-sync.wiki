@@ -3,7 +3,7 @@
 - [Magerun2](https://github.com/netz98/n98-magerun2) > 4.7.0
 - [PHP](https://www.php.net/)
 
-## Optional requirement
+## Optional requirements
 - [WP CLI](https://wp-cli.org/#installing) when using Wordpress databases to import
 
 ## Installing mage-db-sync
