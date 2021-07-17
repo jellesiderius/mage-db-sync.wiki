@@ -1,3 +1,33 @@
+## Configuring settings
+in the file `config/settings.json` you can find the settings that will be used for the tool.This file must contain the following placeholders:
+
+- `localDomainExtension` is the extension used on your local development environment. (Required for import)
+- `elasticsearchPort` is the port that ElasticSearch is using on your development environment (Required for import)
+- `keyLocation` the full path to your SSH private key. If empty, mage-db-sync tries to find the SSH key on your machine by a default path. (Optional)
+- `passphrase` is needed if your SSH key has a passphrase (Optional)
+- `adminUsername` is used when configuring a default admin user (Required for import)
+- `adminPassword` is used when configuring a default admin user(Required for import)
+- `adminEmailAddress` is used when configuring a default admin user (Required for import)
+
+````
+{
+  "general": {
+    "localDomainExtension": ".development",
+    "elasticsearchPort": "9200",
+    "databaseLocation": "/Users/{username}/Databases"
+  },
+  "ssh": {
+    "keyLocation": "{full path to SSH key folder}",
+    "passphrase": "{optional passphrase for SSH}"
+  },
+  "magentoBackend": {
+    "adminUsername": "admin",
+    "adminPassword": "Password1!",
+    "adminEmailAddress": "info@example.com"
+  }
+}
+````
+
 ## Configuring databases
 in the files `config/databases/production.json` and `config/databases/staging.json` all the databases are configured. These files must contain the following placeholders:
 
@@ -27,35 +57,5 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
             "wordpress": false
         }
     }
-}
-````
-
-## Configuring settings
-in the file `config/settings.json` you can find the settings that will be used for the tool.This file must contain the following placeholders:
-
-- `localDomainExtension` is the extension used on your local development environment. (Required for import)
-- `elasticsearchPort` is the port that ElasticSearch is using on your development environment (Required for import)
-- `keyLocation` the full path to your SSH private key. If empty, mage-db-sync tries to find the SSH key on your machine by a default path. (Optional)
-- `passphrase` is needed if your SSH key has a passphrase (Optional)
-- `adminUsername` is used when configuring a default admin user (Required for import)
-- `adminPassword` is used when configuring a default admin user(Required for import)
-- `adminEmailAddress` is used when configuring a default admin user (Required for import)
-
-````
-{
-  "general": {
-    "localDomainExtension": ".development",
-    "elasticsearchPort": "9200",
-    "databaseLocation": "/Users/{username}/Databases"
-  },
-  "ssh": {
-    "keyLocation": "{full path to SSH key folder}",
-    "passphrase": "{optional passphrase for SSH}"
-  },
-  "magentoBackend": {
-    "adminUsername": "admin",
-    "adminPassword": "Password1!",
-    "adminEmailAddress": "info@example.com"
-  }
 }
 ````
