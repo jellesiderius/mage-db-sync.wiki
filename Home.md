@@ -1,6 +1,22 @@
 This tool downloads clean/stripped Magento databases over SSH, imports and configures it for development purposes. Have a fully configurated production or staging environment on your local machine within minutes. Making life a little bit easier.
 
-### NOTES
+## What does this tool do exactly?
+### It downloads databases.
+
+When running this tool, it connects to a server over SSH. It then navigates itself to the Magento root folder and downloads the database, stripped or with full data.
+
+### It automatically imports and configures the downloaded database
+After downloading a database. It can import and configure your Magento environment, making it ready to use within minutes.
+
+### What does the tool configure when importing?
+- It replaces all website/store URL's to your local domain URL
+- It creates a default admin user
+- It creates a dummy custom
+- It configures ElasticSearch
+- Removes SMTP settings
+- If Wordpress is synchronized, it will confirue the correct URL's for Wordpress
+
+## NOTES
 - Currently only tested on macOS
 - The import function does only show "yes" when your current directory is a Magento installed directory or if a local project folder is set in the database json file
 - Everything is developed/tested with Magerun2 version 4.7.0. Make sure at least this version is installed
