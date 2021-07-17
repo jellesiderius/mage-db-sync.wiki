@@ -12,10 +12,10 @@ After downloading a database. It can import and configure your Magento environme
 
 ### What does the tool configure when importing?
 It configures your Magento development environment to be ready to use without editing anything within the database yourself. Here is a list of everything it does:
-- It replaces all website/store URL's to your local domain URL
-- It creates a default admin user
-- It creates a dummy custom
-- It configures ElasticSearch
+- Replaces all website/store URL's to your local domain URL
+- Creates a default admin user
+- Creates a dummy customer for every website/store
+- Configures ElasticSearch/MySQL
 - Removes SMTP settings
 - If Wordpress is synchronized, it will configure the correct URL's for Wordpress [EXPERIMENTAL]
 
