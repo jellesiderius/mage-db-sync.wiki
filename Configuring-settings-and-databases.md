@@ -50,7 +50,7 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
             "username": "example",
             "password": "",
             "server": "example.io",
-            "domainFolder": "staging.example.io",
+            "domainFolder": "example.io",
             "port": "2222",
             "localProjectFolder": "",
             "externalProjectFolder": "",
