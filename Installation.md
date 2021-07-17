@@ -1,8 +1,10 @@
 ## Requirements
 - [NodeJS](https://nodejs.org/en/)
-- [PHP](https://www.php.net/)
 - [Magerun2](https://github.com/netz98/n98-magerun2) > 4.7.0
-- [WP CLI](https://wp-cli.org/#installing)
+- [PHP](https://www.php.net/)
+
+## Optional requirement
+- [WP CLI](https://wp-cli.org/#installing) when using Wordpress databases to import
 
 ## Installing mage-db-sync
 Download this repository to your machine and navigate to it with CLI. Then follow the following instructions:
