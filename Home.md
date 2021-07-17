@@ -1,6 +1,7 @@
 This tool downloads clean/stripped Magento databases over SSH, imports and configures it for development purposes. Have a fully configurated production or staging environment on your local machine within minutes. Making life a little bit easier.
 
 ## What does this tool do exactly?
+Before starting off, please read [the notes](https://github.com/jellesiderius/mage-db-sync/wiki#notes).
 ### It downloads databases.
 
 When running this tool, it connects to a server over SSH. It then navigates itself to the Magento root folder and downloads the database, stripped or with full data.
