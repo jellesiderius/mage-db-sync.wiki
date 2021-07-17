@@ -35,6 +35,7 @@ in the files `config/databases/production.json` and `config/databases/staging.js
 - `username` is the ssh username to log in to the server (Required)
 - `password` is the ssh password that goes with the ssh username. (Optional if there is no password required for the SSH user)
 - `server` is the server to log in to (Required)
+- `domainFolder` is domain folder on the server. This can be overwritten if not used by using `externalProjectFolder` and specifying it's full path. (
 - `port` the server port (Required)
 - `localProjectFolder` is the local Magento root folder (Optional)
 - `externalProjectFolder` is the external Magento root folder (Optional)
@@ -49,7 +50,7 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
             "username": "example",
             "password": "",
             "server": "example.io",
-            "domainFolder": "example.io",
+            "domainFolder": "staging.example.io",
             "port": "2222",
             "localProjectFolder": "",
             "externalProjectFolder": "",
