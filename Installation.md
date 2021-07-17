@@ -1,8 +1,8 @@
 ## Requirements
-- NodeJS
-- PHP
-- Magerun2
-- WP CLI
+- [NodeJS](https://nodejs.org/en/)
+- [PHP](https://www.php.net/)
+- [Magerun2](https://github.com/netz98/n98-magerun2)
+- [WP CLI](https://wp-cli.org/#installing)
 
 ## Installing mage-db-sync
 Download this repository to your machine and navigate to it with CLI. Then follow the following instructions:
