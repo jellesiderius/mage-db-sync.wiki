@@ -1,5 +1,5 @@
 - [Home](https://github.com/jellesiderius/mage-db-sync/wiki)
 - [Installation](https://github.com/jellesiderius/mage-db-sync/wiki/Installation)
-     - [Updating](https://github.com/jellesiderius/mage-db-sync/wiki/Updating-mage-db-sync)
+   - [Updating](https://github.com/jellesiderius/mage-db-sync/wiki/Updating-mage-db-sync)
 - [Configuring settings and databases](https://github.com/jellesiderius/mage-db-sync/wiki/Configuring-settings-and-databases)
 - [Usage](https://github.com/jellesiderius/mage-db-sync/wiki/Usage)
