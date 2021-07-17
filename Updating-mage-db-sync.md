@@ -1,0 +1,1 @@
+Run `mage-db-sync self-update` in your command line. This will automatically download the newest available version and install it.
