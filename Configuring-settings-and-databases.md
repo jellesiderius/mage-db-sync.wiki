@@ -34,8 +34,8 @@ in the files `config/databases/production.json` and `config/databases/staging.js
 - `username-1-placeholder` can be replaced with a name by choice, this is used as a key for the tool (Required)
 - `username` is the ssh username to log in to the server (Required)
 - `password` is the ssh password that goes with the ssh username. (Optional if there is no password required for the SSH user)
-- `server` is the server to log in to (Required)
-- `domainFolder` is domain folder on the server. This can be overwritten if not used by using `externalProjectFolder` and specifying it's full path. (
+- `server` is the server(host) to log in to (Required)
+- `domainFolder` is domain folder on the server. This can be overwritten if not used by using `externalProjectFolder` and specifying it's full path to the root of Magento. (Required)
 - `port` the server port (Required)
 - `localProjectFolder` is the local Magento root folder (Optional)
 - `externalProjectFolder` is the external Magento root folder (Optional)
