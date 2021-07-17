@@ -14,7 +14,7 @@ After downloading a database. It can import and configure your Magento environme
 - It creates a dummy custom
 - It configures ElasticSearch
 - Removes SMTP settings
-- If Wordpress is synchronized, it will confirue the correct URL's for Wordpress
+- If Wordpress is synchronized, it will configurethe correct URL's for Wordpress [EXPERIMENTAL]
 
 ## NOTES
 - Currently only tested on macOS
