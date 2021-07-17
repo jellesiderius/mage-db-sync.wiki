@@ -11,6 +11,7 @@ When running this tool, it connects to a server over SSH. It then navigates itse
 After downloading a database. It can import and configure your Magento environment, making it ready to use within minutes.
 
 ### What does the tool configure when importing?
+It configures your Magento development environment to be ready to use without editing anything within the database yourself. Here is a list of everything it does:
 - It replaces all website/store URL's to your local domain URL
 - It creates a default admin user
 - It creates a dummy custom
