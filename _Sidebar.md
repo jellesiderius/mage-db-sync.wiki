@@ -3,3 +3,4 @@
    - [Updating](https://github.com/jellesiderius/mage-db-sync/wiki/Updating-mage-db-sync)
 - [Configuring settings and databases](https://github.com/jellesiderius/mage-db-sync/wiki/Configuring-settings-and-databases)
 - [Usage](https://github.com/jellesiderius/mage-db-sync/wiki/Usage)
+- [Using this tool as a company](https://github.com/jellesiderius/mage-db-sync/wiki/Using-this-tool-as-a-company) 
