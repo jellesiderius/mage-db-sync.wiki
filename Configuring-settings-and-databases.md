@@ -3,6 +3,7 @@ in the file `config/settings.json` you can find the settings that will be used f
 
 - `localDomainExtension` is the extension used on your local development environment. (Required for import)
 - `elasticsearchPort` is the port that ElasticSearch is using on your development environment (Required for import)
+- `databaseLocation` is full path to a folder where the database will be downloaded, if import functionality is not used. (Required)
 - `keyLocation` the full path to your SSH private key. If empty, mage-db-sync tries to find the SSH key on your machine by a default path. (Optional)
 - `passphrase` is needed if your SSH key has a passphrase (Optional)
 - `adminUsername` is used when configuring a default admin user (Required for import)
