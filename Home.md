@@ -5,10 +5,12 @@ Before using this tool, please read [the notes](https://github.com/jellesiderius
 ## What does this tool do exactly?
 ### It downloads databases.
 
-When running this tool, it connects to a server over SSH. It then navigates itself to the Magento root folder and downloads the database, stripped or with full data.
+When running this tool, it connects to a server over SSH. It then navigates itself to the Magento root folder and downloads the Magento database, stripped or with full data.
+
+It can also detect if there is a Wordpress installation within the Magento folder and download this.
 
 ### It automatically imports and configures the downloaded database
-After downloading a database. It can import and configure your Magento environment, making it ready to use within minutes.
+After downloading a database. It can import and configure your Magento/Wordpress environment, making it ready to use within minutes.
 
 ### What does the tool configure when importing?
 It configures your Magento development environment to be ready to use without editing anything within the database yourself. Here is a list of everything it does:
@@ -17,7 +19,7 @@ It configures your Magento development environment to be ready to use without ed
 - Creates a dummy customer for every website/store
 - Configures ElasticSearch/MySQL
 - Removes SMTP settings
-- If Wordpress is synchronized, it will configure the correct URL's for Wordpress [EXPERIMENTAL]
+- If Wordpress is synchronized, it will configure the correct URL's for Wordpress and create a admin user [EXPERIMENTAL]
 
 ## NOTES
 - Currently only tested on macOS
