@@ -7,7 +7,7 @@ Before using this tool, please read [the notes](https://github.com/jellesiderius
 
 When running this tool, it connects to a server over SSH. It then navigates itself to the Magento root folder and downloads the Magento database, stripped (no customer data) or with full data.
 
-It can also detect if there is a Wordpress installation within the Magento folder and download this.
+It can also detect if there is a Wordpress installation within the Magento folder and download + import this.
 
 ### It automatically imports and configures the downloaded database
 After downloading a database. It can import and configure your Magento/Wordpress environment, making it ready to use within minutes.
