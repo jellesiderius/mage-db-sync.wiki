@@ -41,7 +41,7 @@ in the files `config/databases/production.json` and `config/databases/staging.js
 - `localProjectFolder` is the local Magento root folder (Optional)
 - `externalProjectFolder` is the external Magento root folder (Optional)
 - `externalPhpPath` is the PHP path on the server, use this if the logged in user has a different PHP version than the server's PHP version (Optional)
-- `localProjectUrl` can be used to define the local development URL which will be used when configuring the database. By default the URL will be `folder name + localDomainExtension` (from settings.json)' (Optional)
+- `localProjectUrl` can be used to define the local development URL which will be used when configuring the database. By default the URL will be `projct folder name + localDomainExtension(from settings.json)`' (Optional)
 - `wordpress` can be set to `true/false` to synchronize wordpress database (Optional) [EXPERIMENTAL]
 
 The `config/databases/staging.json` or `config/databases/production.json` file has to look like this:
