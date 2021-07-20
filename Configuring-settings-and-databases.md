@@ -6,9 +6,9 @@ in the file `config/settings.json` you can find the settings that will be used f
 - `databaseLocation` is full path to a folder where the database will be downloaded, if import functionality is not used. (Required)
 - `keyLocation` the full path to your SSH private key. If empty, mage-db-sync tries to find the SSH key on your machine by a default path. (Optional)
 - `passphrase` is needed if your SSH key has a passphrase (Optional)
-- `adminUsername` is used when configuring a default admin user (Required for import)
-- `adminPassword` is used when configuring a default admin user(Required for import)
-- `adminEmailAddress` is used when configuring a default admin user (Required for import)
+- `adminUsername` is used when configuring a default admin user & default customer (Required for import)
+- `adminPassword` is used when configuring a default admin user & default customer (Required for import)
+- `adminEmailAddress` is used when configuring a default admin user & default customer (Required for import)
 
 ````
 {
