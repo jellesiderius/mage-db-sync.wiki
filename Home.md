@@ -22,7 +22,7 @@ It configures your Magento development environment to be ready to use without ed
 - If WordPress is synchronized, it will configure the correct URL's for WordPress and create a admin user [EXPERIMENTAL]
 
 ## NOTES
-- Currently only tested on macOS
+- Currently only tested on macOS & Linux
 - The import function does only show "yes" when your current directory is a Magento installed directory or if a local project folder is set in the database json file
 - Everything is developed/tested with Magerun2 version 4.7.0. Make sure at least this version is installed
 - Tool requires `magerun2` command to be globally available in shell
