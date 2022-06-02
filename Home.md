@@ -19,7 +19,8 @@ It configures your Magento development environment to be ready to use without ed
 - Creates a dummy customer for every website/store
 - Configures ElasticSearch/MySQL
 - Removes SMTP settings
-- If WordPress is synchronized, it will configure the correct URL's for WordPress and create a admin user [EXPERIMENTAL]
+- If rSync is installed, it can synchronise media images for Magento
+- If WordPress is synchronised, it will configure the correct URL's for WordPress and create a admin user [EXPERIMENTAL]
 
 ## NOTES
 - Currently only tested on macOS & Linux
