@@ -16,6 +16,7 @@ After downloading a database. It can import and configure your Magento/WordPress
 It configures your Magento development environment to be ready to use without editing anything within the database yourself. Here is a list of everything it does:
 - Replaces all website/store URL's to your local domain URL
 - Creates a default admin user
+- Disables reCaptcha
 - Creates a dummy customer for every website/store
 - Configures ElasticSearch/MySQL
 - Removes SMTP settings
