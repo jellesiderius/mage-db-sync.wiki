@@ -43,6 +43,7 @@ in the files `config/databases/production.json` and `config/databases/staging.js
 - `externalPhpPath` is the PHP path on the server, use this if the logged in user has a different PHP version than the server's PHP version (Optional)
 - `localProjectUrl` can be used to define the local development URL which will be used when configuring the database. By default the URL will be `projct folder name + localDomainExtension(from settings.json)`' (Optional)
 - `wordpress` can be set to `true/false` to synchronize wordpress database (Optional) [EXPERIMENTAL]
+- `commandsFolder` is used to run custom commands while configuring the project. If used, it will look for magerun2.txt or database.txt within the given folder (Optional)
 
 The `config/databases/staging.json` or `config/databases/production.json` file has to look like this:
 ````
@@ -57,8 +58,9 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
             "localProjectFolder": "",
             "externalProjectFolder": "",
             "externalPhpPath": "",
-            "localProjectUrl": "example1.development"
-            "wordpress": false
+            "localProjectUrl": "example1.development",
+            "wordpress": false,
+            "commandsFolder": "commands/example-project"
         },
         "username-2-placeholder": {
             "username": "example2",
@@ -69,9 +71,17 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
             "localProjectFolder": "",
             "externalProjectFolder": "",
             "externalPhpPath": "",
-            "localProjectUrl": "example2.development"
-            "wordpress": false
+            "localProjectUrl": "example2.development",
+            "wordpress": false,
+            "commandsFolder": "commands/example-project"
         }
     }
 }
 ````
+
+## Using project commands
+If your project is configured with a "commandsFolder", mage-db-sync will look for `database.txt` or `magerun2.txt`. Make sure to use the quotes like this:
+
+```
+UPDATE core_config_data SET `value` = "http://github.com/jellesiderius/mage-db-sync" WHERE `path` = "web/unsecure/base_url";
+```
