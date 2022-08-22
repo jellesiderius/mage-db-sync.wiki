@@ -21,6 +21,7 @@ It configures your Magento development environment to be ready to use without ed
 - Configures ElasticSearch/MySQL
 - Removes SMTP settings
 - If Rsync is installed, it can synchronise media images for Magento
+- It can run custom database & magerun2 commands while configuring a project
 - If WordPress is synchronised, it will configure the correct URL's for WordPress and create a admin user [EXPERIMENTAL]
 
 ## NOTES
