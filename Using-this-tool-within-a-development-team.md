@@ -7,4 +7,5 @@ Navigate to mage-db-sync/config/databases and symlink the files
 
 ln -s ../../../mage-db-sync-databases/staging.json staging.json
 ln -s ../../../mage-db-sync-databases/production.json production.json
+ln -s ../../../mage-db-sync-databases/custom-commands custom-commands
 ````
