@@ -80,8 +80,14 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
 ````
 
 ## Using project commands
-If your project is configured with a "commandsFolder", mage-db-sync will look for `database.txt` or `magerun2.txt`. Make sure to use the quotes like this:
-
+If your project is configured with a "commandsFolder", mage-db-sync will look for `database.txt` or `magerun2.txt`. Make sure to use the quotes given in example:
+### database.txt
 ```
 UPDATE core_config_data SET `value` = "http://github.com/jellesiderius/mage-db-sync" WHERE `path` = "web/unsecure/base_url";
+UPDATE core_config_data SET `value` = "https://github.com/jellesiderius/mage-db-sync" WHERE `path` = "web/secure/base_url";
+```
+### magerun2.txt
+```
+magerun2 sys:cron:run sitemap_generate;
+magerun2 sys:cron:run consumers_runner;
 ```
