@@ -42,14 +42,15 @@ in the files `config/databases/production.json` and `config/databases/staging.js
 - `externalProjectFolder` is the external Magento root folder (Optional)
 - `externalPhpPath` is the PHP path on the server, use this if the logged in user has a different PHP version than the server's PHP version (Optional)
 - `localProjectUrl` can be used to define the local development URL which will be used when configuring the database. By default the URL will be `projct folder name + localDomainExtension(from settings.json)`' (Optional)
-- `wordpress` can be set to `true/false` to synchronize wordpress database (Optional) [EXPERIMENTAL]
+- [EXPERIMENTAL]: `wordpress` can be set to `true/false` to synchronize wordpress database (Optional)
 - `commandsFolder` is used to run custom commands while configuring the project. If used, it will look for magerun2.txt or database.txt within the given folder (Optional)
+- [EXPERIMENTAL]: `stagingUsername` can be used in `config/databases/production.json` to point to the placeholder key of a staging database. It when then give you the option to synchronise a production database to staging
 
 The `config/databases/staging.json` or `config/databases/production.json` file has to look like this:
 ````
 {
     "databases": {
-        "username-1-placeholder": {
+        "production-username-1-placeholder": {
             "username": "example1",
             "password": "",
             "server": "example1.io",
@@ -60,9 +61,10 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
             "externalPhpPath": "",
             "localProjectUrl": "example1.development",
             "wordpress": false,
-            "commandsFolder": "commands/example-project"
+            "commandsFolder": "commands/example-project",
+            "stagingUsername": "staging-username-1-placeholder"
         },
-        "username-2-placeholder": {
+        "production-username-2-placeholder": {
             "username": "example2",
             "password": "",
             "server": "example2.io",
@@ -73,7 +75,8 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
             "externalPhpPath": "",
             "localProjectUrl": "example2.development",
             "wordpress": false,
-            "commandsFolder": "commands/example-project"
+            "commandsFolder": "commands/example-project",
+            "stagingUsername": "staging-username-2-placeholder"
         }
     }
 }
