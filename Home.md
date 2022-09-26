@@ -12,6 +12,9 @@ It can also detect if there is a WordPress installation within the Magento folde
 ### It automatically imports and configures the downloaded database
 After downloading a database. It can import and configure your Magento/WordPress environment, making it ready to use within minutes.
 
+### It can automatically synchronise production databases to staging
+After downloading a database. It can import and configure your Magento staging environment, making it ready to use within minutes.
+
 ### What does the tool configure when importing?
 It configures your Magento development environment to be ready to use without editing anything within the database yourself. Here is a list of everything it does:
 - Replaces all website/store URL's to your local domain URL
@@ -22,7 +25,8 @@ It configures your Magento development environment to be ready to use without ed
 - Removes SMTP settings
 - If Rsync is installed, it can synchronise media images for Magento
 - It can run custom database & magerun2 commands while configuring a project
-- If WordPress is synchronised, it will configure the correct URL's for WordPress and create a admin user [EXPERIMENTAL]
+- [EXPERIMENTAL]: If WordPress is synchronised, it will configure the correct URL's for WordPress and create a admin user.
+- [EXPERIMENTAL]: If production to staging synchronisation is chosen, it automatically configures te core_config_data to keep most of the important settings (URL's, gateways, shipping methods and more...)
 
 ## NOTES
 - Currently only tested on macOS & Linux
@@ -31,3 +35,4 @@ It configures your Magento development environment to be ready to use without ed
 - Tool requires `magerun2` command to be globally available in shell
 - WordPress import is currently experimental
 - Overwrites current localhost's Magento database with the staging/production database. Be aware that you might lose project data on your localhost/development environment
+- Production to staging synchronisation is is currently experimental
