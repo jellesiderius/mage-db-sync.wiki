@@ -1,5 +1,7 @@
 **Before using this option, it is recommended to make a backup of the staging environment.**
 
+Feature added in version 0.7.3.
+
 To use the production to staging synchronisation, set a `stagingUsername` key in the `production.json` file explained here: https://github.com/jellesiderius/mage-db-sync/wiki/Configuring-settings-and-databases#configuring-databases. If this is set, mage-db-sync will search the SSH details of the given staging key/username and start the importer.
 
 How does the production to staging synchronisation work?
