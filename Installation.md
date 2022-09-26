@@ -1,6 +1,6 @@
 ## Requirements
 - [NodeJS](https://nodejs.org/en/)
-- [Magerun2](https://github.com/netz98/n98-magerun2) >= 5.1.0
+- [Magerun2](https://github.com/netz98/n98-magerun2) >= 5.2.0
 - [PHP](https://www.php.net/)
 
 ## Optional requirements
