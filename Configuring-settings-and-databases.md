@@ -44,7 +44,7 @@ in the files `config/databases/production.json` and `config/databases/staging.js
 - `localProjectUrl` can be used to define the local development URL which will be used when configuring the database. By default the URL will be `projct folder name + localDomainExtension(from settings.json)`' (Optional)
 - [EXPERIMENTAL]: `wordpress` can be set to `true/false` to synchronize wordpress database (Optional)
 - `commandsFolder` is used to run custom commands while configuring the project. If used, it will look for magerun2.txt or database.txt within the given folder (Optional)
-- [EXPERIMENTAL]: `stagingUsername` can be used in `config/databases/production.json` to point to the placeholder key of a staging database. It when then give you the option to synchronise a production database to staging
+- [EXPERIMENTAL]: `stagingUsername` can be used in `config/databases/production.json` to point to the placeholder key of a staging database in `config/databases/staging.json`. It when then give you the option to synchronise a production database to staging
 
 The `config/databases/staging.json` or `config/databases/production.json` file has to look like this:
 ````
