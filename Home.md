@@ -26,7 +26,7 @@ It configures your Magento development environment to be ready to use without ed
 - If Rsync is installed, it can synchronise media images for Magento
 - It can run custom database & magerun2 commands while configuring a project
 - [EXPERIMENTAL]: If WordPress is synchronised, it will configure the correct URL's for WordPress and create a admin user.
-- [EXPERIMENTAL]: If production to staging synchronisation is chosen, it automatically configures te core_config_data to keep most of the important settings (URL's, gateways, shipping methods and more...)
+- [EXPERIMENTAL]: If production to staging synchronisation is chosen, it automatically configures the core_config_data to keep most of the important settings (URL's, gateways, shipping methods and more...)
 
 ## NOTES
 - Currently only tested on macOS & Linux
