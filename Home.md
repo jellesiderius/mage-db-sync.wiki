@@ -21,7 +21,7 @@ It configures your Magento development environment to be ready to use without ed
 - Creates a default admin user
 - Disables reCaptcha
 - Creates a dummy customer for every website/store
-- Configures ElasticSearch/MySQL
+- Configures ElasticSearch7
 - Removes SMTP settings
 - If Rsync is installed, it can synchronise media images for Magento
 - It can run custom database & magerun2 commands while configuring a project
@@ -29,6 +29,7 @@ It configures your Magento development environment to be ready to use without ed
 - [EXPERIMENTAL]: If production to staging synchronisation is chosen, it automatically configures the core_config_data to keep most of the important settings (URL's, gateways, shipping methods and more...)
 
 ## NOTES
+- It is DDEV compatible: https://ddev.com/
 - Currently only tested on macOS & Linux
 - The import function does only show "yes" when your current directory is a Magento installed directory or if a local project folder is set in the database json file
 - Everything is developed/tested with Magerun2 version 4.7.0. Make sure at least this version is installed
