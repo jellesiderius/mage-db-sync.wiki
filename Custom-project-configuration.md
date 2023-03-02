@@ -1,0 +1,29 @@
+Since version 0.9.0 you can add a .mage-db-sync-config.json to your Magento root folder. 0, 1, 2, 3, etc are the scope id's (store ID's).
+
+Example .mage-db-sync-config.json file:
+``` json
+{
+  "core_config_data": {
+    "0": {
+      "web/unsecure/base_url": "https://store-url.development/",
+      "web/secure/base_url": "https://store-url.development/"
+    },
+    "1": {
+      "web/unsecure/base_url": "https://store-url.development/",
+      "web/secure/base_url": "https://store-url.development/"
+    },
+    "2": {
+      "web/unsecure/base_url": "https://store-url.development/",
+      "web/secure/base_url": "https://store-url.development/"
+    },
+    "3": {
+      "web/unsecure/base_url": "https://store-url.development/",
+      "web/secure/base_url": "https://store-url.development/"
+    },
+    "4": {
+      "web/unsecure/base_url": "https://store-url.development/",
+      "web/secure/base_url": "https://store-url.development/"
+    }
+  }
+}
+```
