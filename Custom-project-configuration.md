@@ -9,20 +9,20 @@ Example .mage-db-sync-config.json file:
       "web/secure/base_url": "https://store-url.development/"
     },
     "1": {
-      "web/unsecure/base_url": "https://store-url.development/",
-      "web/secure/base_url": "https://store-url.development/"
+      "web/unsecure/base_url": "https://store-url-1.development/",
+      "web/secure/base_url": "https://store-url-1.development/"
     },
     "2": {
-      "web/unsecure/base_url": "https://store-url.development/",
-      "web/secure/base_url": "https://store-url.development/"
+      "web/unsecure/base_url": "https://store-url-2.development/",
+      "web/secure/base_url": "https://store-url-2.development/"
     },
     "3": {
-      "web/unsecure/base_url": "https://store-url.development/",
-      "web/secure/base_url": "https://store-url.development/"
+      "web/unsecure/base_url": "https://store-url-3.development/",
+      "web/secure/base_url": "https://store-url-3.development/"
     },
     "4": {
-      "web/unsecure/base_url": "https://store-url.development/",
-      "web/secure/base_url": "https://store-url.development/"
+      "web/unsecure/base_url": "https://store-url-4.development/",
+      "web/secure/base_url": "https://store-url-4.development/"
     }
   }
 }
