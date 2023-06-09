@@ -1,6 +1,6 @@
 Since version 0.9.0 you can add a `.mage-db-sync-config.json` to your Magento root folder. 0, 1, 2, 3, etc are the scope id's (store ID's).
 
-Example .mage-db-sync-config.json file:
+Example `.mage-db-sync-config.json` file:
 ``` json
 {
   "core_config_data": {
