@@ -32,7 +32,7 @@ It configures your Magento development environment to be ready to use without ed
 - It is DDEV compatible: https://ddev.com/
 - Currently only tested on macOS & Linux
 - The import function does only show "yes" when your current directory is a Magento installed directory or if a local project folder is set in the database json file
-- Everything is developed/tested with Magerun2 version 4.7.0. Make sure at least this version is installed
+- Everything is developed/tested with Magerun2 version 5.2.0. Make sure at least this version is installed
 - Tool requires `magerun2` command to be globally available in shell
 - WordPress import is currently experimental
 - Overwrites current localhost's Magento database with the staging/production database. Be aware that you might lose project data on your localhost/development environment
