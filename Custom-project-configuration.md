@@ -1,4 +1,8 @@
-Since version 0.9.0 you can add a `.mage-db-sync-config.json` to your Magento root folder. 0, 1, 2, 3, etc are the scope id's (store ID's). You can also add extra database tables to be stripped while downloading.
+Version 0.9:
+You can add a `.mage-db-sync-config.json` to your Magento root folder. 0, 1, 2, 3, etc are the scope id's (store ID's). 
+
+Version 1.2.11:
+You can add extra database tables to be stripped while downloading.
 
 Example `.mage-db-sync-config.json` file:
 ``` json
