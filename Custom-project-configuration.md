@@ -25,6 +25,6 @@ Example `.mage-db-sync-config.json` file:
       "web/secure/base_url": "https://store-url-4.development/"
     }
   },
-  "databaseStripDevelopment": "experius_connector_* experius_bulbireservations_* experius_emailcatcher experius_dblogger experius_elasticsearch_*"
+  "databaseStripDevelopment": "table_to_exclude_* other_table_to_exclude_* other_table_to_exclude_without_star"
 }
 ```
