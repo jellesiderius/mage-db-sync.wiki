@@ -45,6 +45,7 @@ in the files `config/databases/production.json` and `config/databases/staging.js
 - [EXPERIMENTAL]: `wordpress` can be set to `true/false` to synchronize wordpress database (Optional)
 - `commandsFolder` is used to run custom commands while configuring the project. If used, it will look for magerun2.txt or database.txt within the given folder (Optional)
 - [EXPERIMENTAL]: `stagingUsername` can be used in `config/databases/production.json` to point to the placeholder key of a staging database in `config/databases/staging.json`. It when then give you the option to synchronise a production database to staging
+- `sshKeyName` can be used to set a different key than the default configured in config/settings.json. It will search for the key in ~/.ssh
 
 The `config/databases/staging.json` or `config/databases/production.json` file has to look like this:
 ````
@@ -62,7 +63,8 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
             "localProjectUrl": "example1.development",
             "wordpress": false,
             "commandsFolder": "commands/example-project",
-            "stagingUsername": "staging-username-1-placeholder"
+            "stagingUsername": "staging-username-1-placeholder",
+            "sshKeyName": "id_ed25519, will search in ~/ssh/"
         },
         "production-username-2-placeholder": {
             "username": "example2",
@@ -76,7 +78,8 @@ The `config/databases/staging.json` or `config/databases/production.json` file h
             "localProjectUrl": "example2.development",
             "wordpress": false,
             "commandsFolder": "commands/example-project",
-            "stagingUsername": "staging-username-2-placeholder"
+            "stagingUsername": "staging-username-2-placeholder",
+            "sshKeyName": "id_ed25519, will search in ~/ssh/"
         }
     }
 }
