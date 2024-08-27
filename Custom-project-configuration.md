@@ -29,6 +29,7 @@ Example `.mage-db-sync-config.json` file:
       "web/secure/base_url": "https://store-url-4.development/"
     }
   },
-  "databaseStripDevelopment": "table_to_exclude_* other_table_to_exclude_* other_table_to_exclude_without_star"
+  "databaseStripDevelopment": "table_to_exclude_* other_table_to_exclude_* other_table_to_exclude_without_star",
+  "databaseStripFull": "table_to_exclude_* other_table_to_exclude_* other_table_to_exclude_without_star"
 }
 ```
