@@ -5,4 +5,3 @@
 - [Custom project configuration](https://github.com/jellesiderius/mage-db-sync/wiki/Custom-project-configuration)
 - [Usage](https://github.com/jellesiderius/mage-db-sync/wiki/Usage)
 - [Using this tool within a development team](https://github.com/jellesiderius/mage-db-sync/wiki/Using-this-tool-within-a-development-team)
-- [EXPERIMENTAL: Synchronising production to staging](https://github.com/jellesiderius/mage-db-sync/wiki/%5BEXPERIMENTAL%5D:-Synchronising-production-to-staging)
