@@ -36,4 +36,3 @@ It configures your Magento development environment to be ready to use without ed
 - Tool requires `magerun2` command to be globally available in shell
 - WordPress import is currently experimental
 - Overwrites current localhost's Magento database with the staging/production database. Be aware that you might lose project data on your localhost/development environment
-- Production to staging synchronisation is is currently experimental
