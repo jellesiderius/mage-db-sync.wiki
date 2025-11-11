@@ -50,7 +50,7 @@ When importing a WordPress database, the tool automatically:
 
 ### System Requirements
 - **OS:** macOS or Linux (not tested on Windows)  
-- **Node.js:** 16.0.0 or higher  
+- **Node.js:** v24 or higher  
 - **Magerun2:** Globally installed and accessible via `magerun2` command  
 - **Optional:** rsync (for media/uploads sync)  
 - **Optional:** DDEV (highly recommended for local development)  
