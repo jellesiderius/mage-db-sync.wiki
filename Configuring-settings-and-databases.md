@@ -1,3 +1,6 @@
+## Mage-DB-Sync configuration folder
+The configuration folder can be found under ~/.mage-db-sync/config. 
+
 ## Configuring settings
 in the file `config/settings.json` you can find the settings that will be used for the tool.This file must contain the following placeholders:
 
