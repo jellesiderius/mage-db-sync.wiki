@@ -70,7 +70,7 @@ When importing a WordPress database, the tool automatically:
 ## ⚠️ Important Notes
 
 ### Before Using
-- 📖 **Read the documentation** – Understanding the tool prevents data loss  
+- 📖 **Read the documentation** – Understanding the tool prevents data loss for your development environment
 - 🔑 **Configure SSH access** – Ensure you can SSH into your remote servers  
 - 💾 **Backup local data** – This tool **overwrites** your local database  
 - 🔧 **Install Magerun2** – Version 5.2.0 or higher required  
