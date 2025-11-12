@@ -1,19 +1,37 @@
-## Mage-DB-Sync configuration folder
-The configuration folder can be found under `~/.mage-db-sync/config` 
+# Mage-DB-Sync Configuration Guide
 
-## Configuring settings
-in the file `config/settings.json` you can find the settings that will be used for the tool.This file must contain the following placeholders:
+## Configuration Overview
 
-- `localDomainExtension` is the extension used on your local development environment. (Required for import)
-- `elasticsearchPort` is the port that ElasticSearch is using on your development environment (Required for import)
-- `databaseLocation` is full path to a folder where the database will be downloaded, if import functionality is not used. (Required)
-- `keyLocation` the full path to your SSH private key. If empty, mage-db-sync tries to find the SSH key on your machine by a default path. (Optional)
-- `passphrase` is needed if your SSH key has a passphrase (Optional)
-- `adminUsername` is used when configuring a default admin user & dummy customer (Required for import)
-- `adminPassword` is used when configuring a default admin user & dummy customer (Required for import)
-- `adminEmailAddress` is used when configuring a default admin user & dummy customer (Required for import)
+All configuration files are located in `~/.mage-db-sync/config`
 
-````
+---
+
+## Settings Configuration
+
+### Location
+`config/settings.json`
+
+### Required Parameters
+
+**General Settings**
+- **localDomainExtension** - Domain extension for your local development environment (e.g., `.development`)
+- **elasticsearchPort** - Port number for ElasticSearch on your local environment (e.g., `9200`)
+- **databaseLocation** - Full path to the database download folder
+
+**Admin Configuration**
+- **adminUsername** - Default admin username for Magento backend
+- **adminPassword** - Default admin password for Magento backend
+- **adminEmailAddress** - Default admin email address
+
+### Optional Parameters
+
+**SSH Settings**
+- **keyLocation** - Full path to your SSH private key (auto-detected if empty)
+- **passphrase** - SSH key passphrase (if applicable)
+
+### Example Configuration
+
+```json
 {
   "general": {
     "localDomainExtension": ".development",
@@ -30,72 +48,120 @@ in the file `config/settings.json` you can find the settings that will be used f
     "adminEmailAddress": "info@example.com"
   }
 }
-````
-
-## Configuring databases
-in the files `config/databases/production.json` and `config/databases/staging.json` all the databases are configured. These files must contain the following placeholders:
-
-- `username-1-placeholder` can be replaced with a name by choice, this is used as a key for the tool (Required)
-- `username` is the ssh username to log in to the server (Required)
-- `password` is the ssh password that goes with the ssh username. (Optional if there is no password required for the SSH user)
-- `server` is the server(host) to log in to (Required)
-- `domainFolder` is domain folder on the server. This can be overwritten by using `externalProjectFolder` and specifying it's full path to the root of Magento. (Required)
-- `port` the server port (Required)
-- `localProjectFolder` is the local Magento root folder (Optional)
-- `externalProjectFolder` is the external Magento root folder (Optional)
-- `externalPhpPath` is the PHP path on the server, use this if the logged in user has a different PHP version than the server's PHP version (Optional)
-- `localProjectUrl` can be used to define the local development URL which will be used when configuring the database. By default the URL will be `projct folder name + localDomainExtension(from settings.json)`' (Optional)
-- `wordpress` can be set to `true/false` to synchronize wordpress database (Optional)
-- `commandsFolder` is used to run custom commands while configuring the project. If used, it will look for magerun2.txt or database.txt within the given folder (Optional)
-- `sshKeyName` can be used to set a different key than the default configured in config/settings.json. It will search for the key in ~/.ssh
-
-The `config/databases/staging.json` or `config/databases/production.json` file has to look like this:
-````
-{
-    "databases": {
-        "production-username-1-placeholder": {
-            "username": "example1",
-            "password": "",
-            "server": "example1.io",
-            "domainFolder": "example1.io",
-            "port": "2222",
-            "localProjectFolder": "",
-            "externalProjectFolder": "",
-            "externalPhpPath": "",
-            "localProjectUrl": "example1.development",
-            "wordpress": false,
-            "commandsFolder": "commands/example-project",
-            "stagingUsername": "staging-username-1-placeholder",
-            "sshKeyName": "id_ed25519, will search in ~/ssh/"
-        },
-        "production-username-2-placeholder": {
-            "username": "example2",
-            "password": "",
-            "server": "example2.io",
-            "domainFolder": "example2.io",
-            "port": "2222",
-            "localProjectFolder": "",
-            "externalProjectFolder": "",
-            "externalPhpPath": "",
-            "localProjectUrl": "example2.development",
-            "wordpress": false,
-            "commandsFolder": "commands/example-project",
-            "stagingUsername": "staging-username-2-placeholder",
-            "sshKeyName": "id_ed25519, will search in ~/ssh/"
-        }
-    }
-}
-````
-
-## Using project commands
-If your project is configured with a "commandsFolder", mage-db-sync will look for `database.txt` or `magerun2.txt` relative to the config/databases folder. Make sure to use the quotes given in example:
-### database.txt
 ```
+
+---
+
+## Database Configuration
+
+### Location
+- `config/databases/production.json`
+- `config/databases/staging.json`
+
+### Required Parameters
+
+- **username** - SSH username for server access
+- **server** - Server hostname or IP address
+- **domainFolder** - Domain folder path on the server
+- **port** - SSH port number
+
+### Optional Parameters
+
+- **password** - SSH password (if required)
+- **localProjectFolder** - Path to local Magento root directory
+- **externalProjectFolder** - Full path to external Magento root (overrides `domainFolder`)
+- **externalPhpPath** - Custom PHP path on server (use when user PHP version differs from server)
+- **localProjectUrl** - Custom local development URL (defaults to: `{project folder name}{localDomainExtension}`)
+- **wordpress** - Set to `true` to synchronize WordPress database (default: `false`)
+- **commandsFolder** - Directory containing custom commands (searches for `magerun2.txt` or `database.txt`)
+- **sshKeyName** - Custom SSH key name (searches in `~/.ssh/`)
+- **stagingUsername** - Reference to staging environment username
+
+### Example Configuration
+
+```json
+{
+  "databases": {
+    "production-username-1-placeholder": {
+      "username": "example1",
+      "password": "",
+      "server": "example1.io",
+      "domainFolder": "example1.io",
+      "port": "2222",
+      "localProjectFolder": "",
+      "externalProjectFolder": "",
+      "externalPhpPath": "",
+      "localProjectUrl": "example1.development",
+      "wordpress": false,
+      "commandsFolder": "commands/example-project",
+      "stagingUsername": "staging-username-1-placeholder",
+      "sshKeyName": "id_ed25519"
+    },
+    "production-username-2-placeholder": {
+      "username": "example2",
+      "password": "",
+      "server": "example2.io",
+      "domainFolder": "example2.io",
+      "port": "2222",
+      "localProjectFolder": "",
+      "externalProjectFolder": "",
+      "externalPhpPath": "",
+      "localProjectUrl": "example2.development",
+      "wordpress": false,
+      "commandsFolder": "commands/example-project",
+      "stagingUsername": "staging-username-2-placeholder",
+      "sshKeyName": "id_ed25519"
+    }
+  }
+}
+```
+
+---
+
+## Project Commands
+
+When a project is configured with a `commandsFolder`, mage-db-sync will search for custom command files relative to the `config/databases` folder.
+
+### Supported Command Files
+
+#### database.txt
+SQL queries to execute during database configuration.
+
+**Important:** Use double quotes as shown in the example.
+
+```sql
 UPDATE core_config_data SET `value` = "http://github.com/jellesiderius/mage-db-sync" WHERE `path` = "web/unsecure/base_url";
 UPDATE core_config_data SET `value` = "https://github.com/jellesiderius/mage-db-sync" WHERE `path` = "web/secure/base_url";
 ```
-### magerun2.txt
-```
+
+#### magerun2.txt
+Magerun2 commands to execute during configuration.
+
+```bash
 magerun2 sys:cron:run sitemap_generate;
 magerun2 sys:cron:run consumers_runner;
 ```
+
+---
+
+## Quick Reference
+
+### File Structure
+```
+~/.mage-db-sync/
+└── config/
+    ├── settings.json
+    └── databases/
+        ├── production.json
+        ├── staging.json
+        └── commands/
+            └── example-project/
+                ├── database.txt
+                └── magerun2.txt
+```
+
+### Configuration Priority
+1. Project-specific settings override global settings
+2. `externalProjectFolder` overrides `domainFolder`
+3. `localProjectUrl` overrides auto-generated URL
+4. `sshKeyName` overrides global `keyLocation`
