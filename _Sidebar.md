@@ -3,5 +3,5 @@
    - [Updating](https://github.com/jellesiderius/mage-db-sync/wiki/Updating-mage-db-sync)
 - [Configuring settings and databases](https://github.com/jellesiderius/mage-db-sync/wiki/Configuring-settings-and-databases)
 - [Custom project configuration](https://github.com/jellesiderius/mage-db-sync/wiki/Custom-project-configuration)
-- [Getting started](https://github.com/jellesiderius/mage-db-sync/wiki/Getting-started)
 - [Team configurations](https://github.com/jellesiderius/mage-db-sync/wiki/Team-configuration-sharing)
+- [Getting started](https://github.com/jellesiderius/mage-db-sync/wiki/Getting-started)
