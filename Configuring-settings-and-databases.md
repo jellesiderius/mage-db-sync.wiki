@@ -1,5 +1,3 @@
-# Mage-DB-Sync Configuration Guide
-
 ## Configuration Overview
 
 All configuration files are located in `~/.mage-db-sync/config`
