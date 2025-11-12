@@ -196,17 +196,3 @@ ls ~/.mage-db-sync/mage-db-sync-databases/
 cd ~/.mage-db-sync
 git clone git@github.com:your-team/mage-db-sync-databases.git
 ```
-
----
-
-## Alternative: Git Submodules
-
-For advanced teams, consider using Git submodules:
-
-```bash
-cd ~/.mage-db-sync
-git submodule add git@github.com:your-team/mage-db-sync-databases.git
-git submodule update --init --recursive
-```
-
-This integrates the configuration repository directly into your mage-db-sync installation.
