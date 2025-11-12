@@ -1,4 +1,4 @@
-## 🔄 Updating mage-db-sync
+## Updating mage-db-sync
 
 To update **mage-db-sync** to the latest version, you can use one of the following methods:
 
