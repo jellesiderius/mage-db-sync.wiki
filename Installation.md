@@ -12,7 +12,7 @@
 Install directly from npm:
 
 ```bash
-npm install -g mage-db-sync
+npm install -g mage-db-sync@latest
 ```
 
 After installation, the tool will automatically:
