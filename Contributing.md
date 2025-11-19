@@ -5,7 +5,7 @@ Thank you for your interest in contributing to mage-db-sync! We welcome contribu
 ## Getting Started
 
 Before you begin:
-- Read the Wiki to understand what the project does
+- Read the [documentation](https://github.com/jellesiderius/mage-db-sync/wiki) to understand what the project does
 - Check [existing issues](https://github.com/jellesiderius/mage-db-sync/issues) to see if your contribution is already being discussed
 - For major changes, open an issue first to discuss your proposed changes
 
