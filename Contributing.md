@@ -47,6 +47,16 @@ Before you begin:
    # Now you can run mage-db-sync from anywhere
    ```
 
+7. **Development workflow:**
+
+   For active development, use TypeScript's watch mode for automatic compilation:
+   ```bash
+   # In one terminal, start the TypeScript compiler in watch mode
+   tsc --watch
+   ```
+
+   This will automatically recompile your TypeScript files whenever you save changes, making development faster and more convenient. You can then test your changes immediately with `mage-db-sync` in another terminal.
+
 ## Project Structure
 
 ```
@@ -95,9 +105,9 @@ mage-db-sync/
 ### Best Practices
 
 - **Error Handling**: Provide clear, actionable error messages
-  - Include file paths when relevant
-  - Suggest solutions with `[TIP]` hints
-  - Don't show stack traces to end users (only in debug mode)
+    - Include file paths when relevant
+    - Suggest solutions with `[TIP]` hints
+    - Don't show stack traces to end users (only in debug mode)
 
 - **Logging**: Use the logger service for important operations
   ```typescript
@@ -106,14 +116,14 @@ mage-db-sync/
   ```
 
 - **User Experience**:
-  - Keep CLI output clean and informative
-  - Use progress indicators for long operations
-  - Show clear success/error messages
+    - Keep CLI output clean and informative
+    - Use progress indicators for long operations
+    - Show clear success/error messages
 
 - **Security**:
-  - Never log sensitive data (passwords, SSH keys)
-  - Validate user input
-  - Use secure file permissions
+    - Never log sensitive data (passwords, SSH keys)
+    - Validate user input
+    - Use secure file permissions
 
 ### Comments
 
@@ -139,19 +149,62 @@ mage-db-sync/
 Currently, the project relies on manual testing. When contributing:
 
 1. **Test your changes thoroughly:**
-   - Test with different strip modes (stripped, full, custom)
-   - Test with and without import enabled
-   - Test error conditions and edge cases
+    - Test with different strip modes (stripped, full, custom)
+    - Test with and without import enabled
+    - Test error conditions and edge cases
 
 2. **Test in different scenarios:**
-   - Fresh install
-   - Upgrade from previous version
-   - With and without `.mage-db-sync-config.json`
+    - Fresh install
+    - Upgrade from previous version
+    - With and without `.mage-db-sync-config.json`
 
 3. **Test the full workflow:**
-   - Database download
-   - Database import
-   - Configuration resolution
+    - Database download
+    - Database import
+    - Configuration resolution
+
+## Submitting Your Changes
+
+Once you've completed your changes and tested them thoroughly, follow these steps to submit a pull request:
+
+1. **Commit your changes:**
+   ```bash
+   git add .
+   git commit -m "Clear description of your changes"
+   ```
+
+2. **Push to your fork:**
+   ```bash
+   git push origin your-branch-name
+   ```
+
+3. **Create a Pull Request:**
+   - Go to your fork on GitHub
+   - Click "Pull Request" or "Compare & pull request"
+   - Fill in a clear title and description
+   - Reference any related issues (e.g., "Fixes #123")
+   - Describe what you changed and why
+
+4. **PR Description Template:**
+   ```markdown
+   ## Description
+   Brief description of the changes
+
+   ## Changes Made
+   - Change 1
+   - Change 2
+
+   ## Testing
+   How you tested the changes
+
+   ## Related Issues
+   Fixes #123
+   ```
+
+5. **Wait for review:**
+   - Maintainers will review your PR
+   - Be responsive to feedback and questions
+   - Make any requested changes by pushing to the same branch
 
 ## Types of Contributions
 
