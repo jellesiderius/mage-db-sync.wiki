@@ -5,3 +5,4 @@
 - [Custom project configuration](https://github.com/jellesiderius/mage-db-sync/wiki/Custom-project-configuration)
 - [Team configurations](https://github.com/jellesiderius/mage-db-sync/wiki/Team-configuration-sharing)
 - [Getting started](https://github.com/jellesiderius/mage-db-sync/wiki/Getting-started)
+- [Contributing](https://github.com/jellesiderius/mage-db-sync/wiki/Contributing)
