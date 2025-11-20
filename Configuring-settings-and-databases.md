@@ -116,7 +116,7 @@ All configuration files are located in `~/.mage-db-sync/config`
 
 ---
 
-## Project Commands
+## Project Commands (Optional)
 
 When a project is configured with a `commandsFolder`, mage-db-sync will search for custom command files relative to the `config/databases` folder.
 
