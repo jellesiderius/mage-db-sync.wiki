@@ -15,5 +15,5 @@ mage-db-sync self-update
 Alternatively, you can update manually using npm:
 
 ```bash
-npm install -g mage-db-sync@latest
+npm i -g mage-db-sync@latest
 ```
