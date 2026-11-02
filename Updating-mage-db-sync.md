@@ -1,19 +1,21 @@
-## Updating mage-db-sync
+Update to the latest npm release:
 
-To update **mage-db-sync** to the latest version, you can use one of the following methods:
-
-### Option 1: Built-in Self Update
-
-Run the following command in your terminal:
-
-```bash
+```sh
 mage-db-sync self-update
 ```
 
-### Option 2: Update using NPM
+If self-update fails, install the latest version directly:
 
-Alternatively, you can update manually using npm:
-
-```bash
-npm i -g mage-db-sync@latest
+```sh
+npm install -g mage-db-sync@latest
 ```
+
+Check the installed version:
+
+```sh
+mage-db-sync --version
+```
+
+User configuration in `~/.mage-db-sync/config/` is preserved. Keep backups of custom files stored inside the npm package directory.
+
+See the [release notes](https://github.com/jellesiderius/mage-db-sync/releases) for changes.

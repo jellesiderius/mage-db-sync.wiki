@@ -1,198 +1,49 @@
-Share database configurations across your development team using a private repository and symlinks. This approach ensures consistent configurations while maintaining security.
+Keep shared server definitions in a private Git repository and link it to `~/.mage-db-sync/config/databases`. Each developer keeps their own `settings.json` and SSH private key.
 
----
+## Prepare the repository
 
-## Setup Process
+Use this structure:
 
-### Step 1: Create Private Repository
-
-Create a private Git repository for your team's database configurations.
-
-**Recommended Structure:**
-```
+```text
 mage-db-sync-databases/
 ├── production.json
-├── staging.json
-└── custom-commands/
-    └── project-name/
-        ├── database.txt
-        └── magerun2.txt
+└── staging.json
 ```
 
-### Step 2: Add Configuration Files
+Both files use the [database configuration format](https://github.com/jellesiderius/mage-db-sync/wiki/Configuring-settings-and-databases#remote-servers). Prefer SSH key authentication and leave `password` empty. Keep private keys and personal settings out of the repository.
 
-Add your database configuration files to the repository:
-- `production.json` - Production environment credentials
-- `staging.json` - Staging environment credentials
-- `custom-commands/` - Project-specific command scripts (optional)
+## Link the configuration
 
-**Important:** Never commit this repository to public version control.
+Install mage-db-sync first so `~/.mage-db-sync/config/databases` exists. Then clone the shared repository:
 
----
-
-### Step 3: Clone Repository Locally
-
-Clone the private repository alongside your mage-db-sync installation:
-
-```bash
-cd ~/.mage-db-sync
-git clone git@github.com:your-team/mage-db-sync-databases.git
+```sh
+git clone git@github.com:your-team/mage-db-sync-databases.git \
+  "$HOME/.mage-db-sync/team-databases"
 ```
 
-**Expected Directory Structure:**
-```
-~/.mage-db-sync/
-├── config/
-│   └── databases/
-└── mage-db-sync-databases/
-    ├── production.json
-    ├── staging.json
-    └── custom-commands/
+Move your existing database configuration to a backup and link the shared directory:
+
+```sh
+mv "$HOME/.mage-db-sync/config/databases" \
+  "$HOME/.mage-db-sync/config/databases.backup-$(date +%Y%m%d-%H%M%S)"
+ln -s "$HOME/.mage-db-sync/team-databases" \
+  "$HOME/.mage-db-sync/config/databases"
 ```
 
----
+Use this setup once. To switch repositories later, replace the symlink rather than moving the linked directory again.
 
-### Step 4: Create Symlinks
+Check that the linked directory contains both JSON files:
 
-Navigate to the databases configuration directory and create symlinks:
-
-```bash
-cd ~/.mage-db-sync/config/databases
+```sh
+ls ~/.mage-db-sync/config/databases/
 ```
 
-**Link Configuration Files:**
-```bash
-ln -s ../../../mage-db-sync-databases/production.json production.json
-ln -s ../../../mage-db-sync-databases/staging.json staging.json
-ln -s ../../../mage-db-sync-databases/custom-commands custom-commands
+## Update shared definitions
+
+```sh
+git -C ~/.mage-db-sync/team-databases pull --ff-only
 ```
 
-**Verify Symlinks:**
-```bash
-ls -la
-```
+For a change, edit the JSON files in that repository, commit and push. Teammates pull the update before their next sync. Keep the download directory and global SSH key path in each developer's `settings.json`. Leave shared `localProjectFolder` values empty when paths differ.
 
-You should see symlinks pointing to your private repository files.
-
----
-
-## Benefits
-
-**Version Control**
-- Track configuration changes over time
-- Review updates before applying
-- Revert to previous configurations easily
-
-**Team Synchronization**
-- All team members use identical configurations
-- Updates propagate automatically via git pull
-- Reduces configuration-related issues
-
-**Security**
-- Credentials stored in private repository only
-- No sensitive data in public repositories
-- Centralized access control
-
-**Maintenance**
-- Update configurations in one place
-- Changes available to entire team
-- Simplified onboarding for new developers
-
----
-
-## Team Workflow
-
-### Initial Setup (New Team Member)
-```bash
-# Clone the private configuration repository
-cd ~/.mage-db-sync
-git clone git@github.com:your-team/mage-db-sync-databases.git
-
-# Create symlinks
-cd config/databases
-ln -s ../../../mage-db-sync-databases/production.json production.json
-ln -s ../../../mage-db-sync-databases/staging.json staging.json
-ln -s ../../../mage-db-sync-databases/custom-commands custom-commands
-```
-
-### Updating Configurations
-```bash
-# Pull latest configurations
-cd ~/.mage-db-sync/mage-db-sync-databases
-git pull origin main
-
-# Changes are immediately available via symlinks
-```
-
-### Adding New Databases
-```bash
-# Edit configuration in the repository
-cd ~/.mage-db-sync/mage-db-sync-databases
-nano production.json
-
-# Commit and push changes
-git add production.json
-git commit -m "Add new production database configuration"
-git push origin main
-
-# Team members pull updates
-git pull origin main
-```
-
----
-
-## Best Practices
-
-**Repository Management**
-- Use descriptive commit messages for configuration changes
-- Review changes before committing credentials
-- Implement branch protection for production configurations
-- Regular audits of access permissions
-
-**Security**
-- Restrict repository access to authorized team members only
-- Use SSH keys for authentication
-- Consider encrypting sensitive values with tools like git-crypt
-- Never commit SSH private keys to the repository
-
-**Documentation**
-- Include README with setup instructions in repository
-- Document any project-specific configuration requirements
-- Maintain changelog of significant configuration updates
-
-**Testing**
-- Test configuration changes in staging first
-- Verify symlinks after repository updates
-- Validate credentials before committing
-
----
-
-## Troubleshooting
-
-**Symlink Not Working**
-```bash
-# Remove broken symlink
-rm production.json
-
-# Recreate with correct path
-ln -s ../../../mage-db-sync-databases/production.json production.json
-```
-
-**Permission Issues**
-```bash
-# Check repository permissions
-ls -la ~/.mage-db-sync/mage-db-sync-databases/
-
-# Ensure files are readable
-chmod 644 ~/.mage-db-sync/mage-db-sync-databases/*.json
-```
-
-**Repository Not Found**
-```bash
-# Verify repository was cloned correctly
-ls ~/.mage-db-sync/mage-db-sync-databases/
-
-# If missing, clone again
-cd ~/.mage-db-sync
-git clone git@github.com:your-team/mage-db-sync-databases.git
-```
+Custom command files use a separate package-relative lookup. See [Project commands](https://github.com/jellesiderius/mage-db-sync/wiki/Custom-project-configuration#project-commands) before sharing those files.

@@ -1,165 +1,87 @@
-## Configuration Overview
+Configuration lives in `~/.mage-db-sync/config/`. Edit `settings.json` for your machine and the files in `databases/` for your remote servers.
 
-All configuration files are located in `~/.mage-db-sync/config`
+On macOS, open the directory with:
 
----
+```sh
+mage-db-sync open-config
+```
 
-## Settings Configuration
+## Machine settings
 
-### Location
-`config/settings.json`
-
-### Required Parameters
-
-**General Settings**
-- **localDomainExtension** - Domain extension for your local development environment (e.g., `.development`)
-- **elasticsearchPort** - Port number for ElasticSearch on your local environment (e.g., `9200`)
-- **databaseLocation** - Full path to the database download folder
-
-**Admin Configuration**
-- **adminUsername** - Default admin username for Magento backend
-- **adminPassword** - Default admin password for Magento backend
-- **adminEmailAddress** - Default admin email address
-
-### Optional Parameters
-
-**SSH Settings**
-- **keyLocation** - Full path to your SSH private key (auto-detected if empty)
-- **passphrase** - SSH key passphrase (if applicable)
-
-### Example Configuration
+Edit `~/.mage-db-sync/config/settings.json`:
 
 ```json
 {
   "general": {
-    "localDomainExtension": ".development",
+    "localDomainExtension": ".ddev.site",
     "elasticsearchPort": "9200",
-    "databaseLocation": "/Users/{username}/Databases"
+    "databaseLocation": "/Users/you/Databases"
   },
   "ssh": {
-    "keyLocation": "{full path to SSH key folder}",
-    "passphrase": "{optional passphrase for SSH}"
+    "keyLocation": "/Users/you/.ssh/id_ed25519",
+    "passphrase": ""
   },
   "magentoBackend": {
     "adminUsername": "admin",
-    "adminPassword": "Password1!",
-    "adminEmailAddress": "info@example.com"
+    "adminPassword": "ChangeThisLocally1!",
+    "adminEmailAddress": "dev@example.test"
   }
 }
 ```
 
----
+Replace `/Users/you` with your actual home directory, such as `/home/you` on Linux. Paths in JSON must be absolute; `~` is not expanded. Create the download directory before running a sync.
 
-## Database Configuration
+| Setting | Purpose |
+| --- | --- |
+| `general.localDomainExtension` | Added to the project folder name to form the default local hostname. Include the leading dot. |
+| `general.elasticsearchPort` | Keep this at `9200`; the current search configuration uses that port. |
+| `general.databaseLocation` | Directory for dumps when you download without importing. |
+| `ssh.keyLocation` | Full path to the private key. An empty value defaults to `~/.ssh/id_rsa`. |
+| `ssh.passphrase` | Passphrase for an encrypted private key, or an empty string. |
+| `magentoBackend` | Credentials for the local Magento admin account. The password needs at least eight characters. |
 
-### Location
-- `config/databases/production.json`
-- `config/databases/staging.json`
+## Remote servers
 
-### Required Parameters
-
-- **username** - SSH username for server access
-- **server** - Server hostname or IP address
-- **domainFolder** - Domain folder path on the server
-- **port** - SSH port number
-
-### Optional Parameters
-
-- **password** - SSH password (if required)
-- **localProjectFolder** - Path to local Magento root directory
-- **externalProjectFolder** - Full path to external Magento root (overrides `domainFolder`)
-- **externalPhpPath** - Custom PHP path on server (use when user PHP version differs from server)
-- **localProjectUrl** - Custom local development URL (defaults to: `{project folder name}{localDomainExtension}`)
-- **wordpress** - Set to `true` to synchronize WordPress database (default: `false`)
-- **commandsFolder** - Directory containing custom commands (searches for `magerun2.txt` or `database.txt`)
-- **sshKeyName** - Custom SSH key name (searches in `~/.ssh/`)
-- **stagingUsername** - Reference to staging environment username
-
-### Example Configuration
+Add entries to `~/.mage-db-sync/config/databases/production.json` or `staging.json`. Both use the same format:
 
 ```json
 {
   "databases": {
-    "production-username-1-placeholder": {
-      "username": "example1",
+    "my-shop": {
+      "username": "deploy",
       "password": "",
-      "server": "example1.io",
-      "domainFolder": "example1.io",
-      "port": "2222",
+      "server": "ssh.example.com",
+      "domainFolder": "shop.example.com",
+      "port": 22,
+      "externalProjectFolder": "/var/www/shop/current",
       "localProjectFolder": "",
-      "externalProjectFolder": "",
-      "externalPhpPath": "",
-      "localProjectUrl": "example1.development",
+      "localProjectUrl": "shop.ddev.site",
       "wordpress": false,
-      "commandsFolder": "commands/example-project",
-      "stagingUsername": "staging-username-1-placeholder",
-      "sshKeyName": "id_ed25519"
-    },
-    "production-username-2-placeholder": {
-      "username": "example2",
-      "password": "",
-      "server": "example2.io",
-      "domainFolder": "example2.io",
-      "port": "2222",
-      "localProjectFolder": "",
-      "externalProjectFolder": "",
-      "externalPhpPath": "",
-      "localProjectUrl": "example2.development",
-      "wordpress": false,
-      "commandsFolder": "commands/example-project",
-      "stagingUsername": "staging-username-2-placeholder",
       "sshKeyName": "id_ed25519"
     }
   }
 }
 ```
 
----
+`my-shop` is the identifier shown in the project selector. Add another entry for each server. For an unused environment file, use `{"databases": {}}`.
 
-## Project Commands (Optional)
+| Field | Purpose |
+| --- | --- |
+| `username`, `server`, `port` | SSH connection details, not MySQL credentials. |
+| `password` | SSH password. Leave empty when using a private key. |
+| `domainFolder` | Domain label shown in the selector; also used by the fallback remote directory layout. |
+| `externalProjectFolder` | Absolute path to the remote Magento root. Set this for an explicit server path. |
+| `localProjectFolder` | Absolute local Magento root. Leave empty to use the directory you run the command from. |
+| `localProjectUrl` | Local hostname, such as `shop.ddev.site`. Use no protocol or trailing slash. Overrides the folder name plus domain extension. |
+| `wordpress` | Enables the WordPress database option when `true`. |
+| `sshKeyName` | Private key filename under `~/.ssh/`. Overrides `ssh.keyLocation` for this server. |
+| `externalPhpPath` | Optional full path to the remote PHP executable. Otherwise the tool uses `which php`. |
+| `commandsFolder` | Optional directory for [project commands](https://github.com/jellesiderius/mage-db-sync/wiki/Custom-project-configuration#project-commands). |
 
-When a project is configured with a `commandsFolder`, mage-db-sync will search for custom command files relative to the `config/databases` folder.
+If `externalProjectFolder` is empty, the tool looks under `domains/<domainFolder>/application/public_html/current` from the SSH login directory.
 
-### Supported Command Files
+## Configuration lookup
 
-#### database.txt
-SQL queries to execute during database configuration.
+For each settings or database file, the tool checks the user configuration first, then the installed package's `config/` directory. Keep your own configuration in `~/.mage-db-sync/config/` so package updates do not replace it.
 
-**Important:** Use double quotes as shown in the example.
-
-```sql
-UPDATE core_config_data SET `value` = "http://github.com/jellesiderius/mage-db-sync" WHERE `path` = "web/unsecure/base_url";
-UPDATE core_config_data SET `value` = "https://github.com/jellesiderius/mage-db-sync" WHERE `path` = "web/secure/base_url";
-```
-
-#### magerun2.txt
-Magerun2 commands to execute during configuration.
-
-```bash
-magerun2 sys:cron:run sitemap_generate;
-magerun2 sys:cron:run consumers_runner;
-```
-
----
-
-## Quick Reference
-
-### File Structure
-```
-~/.mage-db-sync/
-└── config/
-    ├── settings.json
-    └── databases/
-        ├── production.json
-        ├── staging.json
-        └── commands/
-            └── example-project/
-                ├── database.txt
-                └── magerun2.txt
-```
-
-### Configuration Priority
-1. Project-specific settings override global settings
-2. `externalProjectFolder` overrides `domainFolder`
-3. `localProjectUrl` overrides auto-generated URL
-4. `sshKeyName` overrides global `keyLocation`
+For store URLs and table patterns, use [Project configuration](https://github.com/jellesiderius/mage-db-sync/wiki/Custom-project-configuration). To share server definitions, see [Team configuration](https://github.com/jellesiderius/mage-db-sync/wiki/Team-configuration-sharing).

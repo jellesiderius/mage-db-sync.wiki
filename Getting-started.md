@@ -1,84 +1,60 @@
-### Prerequisites
+[Install the tool](https://github.com/jellesiderius/mage-db-sync/wiki/Installation) and [configure at least one server](https://github.com/jellesiderius/mage-db-sync/wiki/Configuring-settings-and-databases) before starting.
 
-Before starting, ensure you have:
-- [Installed](https://github.com/jellesiderius/mage-db-sync/wiki/Installation) mage-db-sync
-- [Configured](https://github.com/jellesiderius/mage-db-sync/wiki/Configuring-settings-and-databases) your settings and databases
+## Run a sync
 
----
+From your local Magento root directory:
 
-## Usage
-
-### Step 1: Start the Sync
-
-Run the following command in your terminal:
-
-```bash
+```sh
 mage-db-sync start
 ```
 
-Follow the interactive prompts to select your desired
+For DDEV projects, run `ddev start` first.
 
----
+1. Select `staging` or `production`. This selects the remote source.
+2. Search for and select a configured project.
+3. Select what to download: Magento database, WordPress database or images.
+4. Choose a strip preset or custom selection.
+5. Choose whether to import locally and sync media when prompted.
 
-### Step 2: Wait for Completion
+The task summary shows the selected source and local import directory. If you choose a local import, the existing local database is replaced.
 
-The tool will automatically handle the selected operation. Depending on your choice:
+## Choose a strip mode
 
-**Download Only**
-- Database files are downloaded to your configured location
-- No changes are made to your local environment
+| Mode | Result |
+| --- | --- |
+| `stripped` | Omits data from the configured development table groups, including customer and sales data. |
+| `keep customer data` | Alternative preset that currently also strips `@customers`. Use custom selection to keep customer data. |
+| `full` | Downloads all table data. |
+| `full and human readable` | Downloads all table data with readable SQL formatting. |
+| Custom selection | Lets you choose which data groups to keep. Logs, sessions and temporary data are still stripped. |
 
-**Download & Import**
-- Database is downloaded from the remote server
-- Automatically imported to your local environment
-- Configuration is applied (URLs, admin users, etc.)
+Stripping empties selected tables in the dump; it does not guarantee that all personal data is removed from extension tables.
 
-**Processing Time:** Varies based on database size and connection speed. Perfect time for a coffee break! ☕
+## Download or import
 
----
+For a download only, choose `no` at the import prompt. Files are saved to `general.databaseLocation`. You can download without a local Magento installation.
 
-### Step 3: Completion
+For a local import, the tool downloads into the project directory, imports the database and applies local URLs, admin credentials and development settings. Temporary import files are removed afterward. The terminal shows the resulting URLs and login details.
 
-Once finished, mage-db-sync displays a success message in the terminal indicating:
-- Database download status
-- Import completion (if applicable)
-- Configuration results
+The Magento admin account comes from `magentoBackend` in `settings.json`. Existing Magento admin accounts are replaced during configuration.
 
----
+## WordPress
 
-### Step 4: Ready to Use
+Set `wordpress` to `true` in the server definition to make the WordPress download option available. Local imports use a `wp/` directory with a working `wp-config.php` and WP-CLI. For multisite domains, see [Project configuration](https://github.com/jellesiderius/mage-db-sync/wiki/Custom-project-configuration#wordpress-multisite).
 
-Your local development environment is now ready with:
-- Fresh database from production/staging
-- Configured local URLs
-- Admin user credentials
-- Development-ready settings
+## Common problems
 
----
+| Problem | Check |
+| --- | --- |
+| SSH connection fails | Verify `server`, `username`, `port` and the private key or password in your configuration. |
+| Import option is missing | Run from the Magento root, install Composer dependencies and check `localProjectFolder`. |
+| Download directory does not exist | Create the directory configured in `general.databaseLocation`. |
+| DDEV import fails | Run `ddev start` and check `ddev exec magerun2 --version`. |
+| Large dump is missing inside DDEV | Update mage-db-sync. Version 2.2.11 and newer run `ddev mutagen sync` before the Magento import. |
+| URLs are incorrect | Set `localProjectUrl` to the local hostname, without a protocol or trailing slash. |
 
-## What Happens Behind the Scenes?
+Logs are stored in `~/.mage-db-sync/logs/`. To show debug output:
 
-1. **Connection** - SSH connection to remote server
-2. **Export** - Database dump created on remote server
-3. **Download** - Database transferred to your local machine
-4. **Import** (optional) - Database imported to local MySQL
-5. **Configuration** (optional) - URLs, admin users, and settings updated
-6. **Cleanup** - Temporary files removed
-
----
-
-## Troubleshooting
-
-**Connection Issues**
-- Verify SSH credentials in configuration
-- Check server accessibility and port settings
-
-**Import Errors**
-- Ensure local MySQL is running
-- Verify database permissions
-- Check available disk space
-
-**Configuration Problems**
-- Review `settings.json` configuration
-- Confirm database connection details
-- Validate file paths and permissions
+```sh
+DEBUG=true LOG_LEVEL=debug mage-db-sync start
+```
