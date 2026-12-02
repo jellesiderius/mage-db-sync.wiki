@@ -26,7 +26,32 @@ Use full URLs with a trailing slash here. The corresponding hostnames must also 
 
 `databaseStripDevelopment` adds table names or wildcard patterns to the `stripped` and `keep customer data` presets when you also import the database locally. Separate patterns with spaces.
 
-This setting is not applied to download-only runs, custom selections or full dumps. The older `databaseStripFull` field has no effect in the current CLI.
+This setting is not applied to download-only runs, custom selections or full dumps.
+
+### Full dumps with project tables stripped (2.3.2+)
+
+Set `databaseStripFull` to offer the additional preset `full, strip project tables`:
+
+```json
+{
+  "databaseStripFull": "custom_log custom_queue_*"
+}
+```
+
+This preset includes all other data and exports only the structure of the listed tables. It works for both local imports and download-only runs. The ordinary `full` and `full and human readable` presets continue to include all table data.
+
+You can also combine `default` and `custom` lists, as with `databaseStripDevelopment`:
+
+```json
+{
+  "databaseStripFull": {
+    "default": ["custom_log"],
+    "custom": ["custom_queue_*"]
+  }
+}
+```
+
+The additional preset is hidden when no table names or patterns are configured.
 
 ## WordPress multisite
 
